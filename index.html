@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIPENA | SMP Negeri 2 Purwosari</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a56;--blue:#2563eb;--bg:#f3f7fc;--ink:#172b4d;--muted:#71809a}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(120deg,#102a56,#1d4ed8 70%,#0ea5e9);color:#fff;padding:25px 0 42px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:76px;height:76px;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;filter:drop-shadow(0 8px 16px rgba(7,26,67,.45))}
+.school{font-weight:800;font-size:clamp(18px,3vw,26px);margin:0}
+.sub{color:#dbeafe;font-size:12px;margin-top:5px}
+.main{margin-top:-23px;position:relative;padding-bottom:35px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat,.panel{background:#fff;border:1px solid #e7edf6;border-radius:18px;box-shadow:0 8px 24px #15315a08}
+.stat{padding:17px;display:flex;align-items:center;gap:12px}
+.ico{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px}
+.stat small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.stat strong{font-size:25px;font-weight:800}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}
+.head h2{font-size:18px;font-weight:800;margin:0}
+.head p{font-size:12px;color:var(--muted);margin:5px 0}
+.panel{padding:clamp(17px,3vw,27px)}
+.ptitle{font-weight:800;font-size:16px}
+.desc{font-size:12px;color:var(--muted);margin:5px 0 20px}
+.form-label{font-size:12px;font-weight:700;color:#344563}
+.form-control,.form-select{border:1px solid #dce5f1;border-radius:11px;padding:11px 13px;font-size:13px;background:#fbfdff}
+.btn-primary{background:linear-gradient(110deg,#2563eb,#0ea5e9);border:0;border-radius:11px;font-weight:700;padding:11px 17px}
+.btn-outline-primary,.btn-outline-secondary{border-radius:10px;font-weight:700}
+.nav-pills{background:#e8eef8;padding:5px;border-radius:13px;gap:4px}
+.nav-pills .nav-link{border-radius:10px;color:#5b6c88;font-size:12px;font-weight:700}
+.nav-pills .nav-link.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #15315a12}
+.table{font-size:12px;vertical-align:middle}
+.table thead th{background:#f0f5fb;color:#50617c;border:0;font-size:10px;text-transform:uppercase;padding:12px}
+.table td{padding:12px;border-color:#edf2f8}
+.status{display:inline-block;border-radius:99px;padding:6px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+.review{background:#fff7d6;color:#a16207}.approved{background:#dcfce7;color:#15803d}.revision{background:#fee2e2;color:#b91c1c}
+.hidden{display:none!important}
+.logout{border:1px solid #ffffff55;color:#fff;background:#ffffff12;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12px}
+footer{text-align:center;color:#8a98ad;font-size:11px;padding:12px}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.head{align-items:flex-start;flex-direction:column}.brand{align-items:flex-start}.logo{width:60px;height:60px;background:transparent;padding:0}}
+.userbar{position:relative;margin-top:-13px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 19px;background:linear-gradient(115deg,#fff 0%,#f8fbff 65%,#eef6ff 100%);border:1px solid #dce8f8;border-radius:18px;box-shadow:0 10px 26px #102a5610;min-height:88px}
+.userbar-left{display:flex;align-items:center;gap:13px;min-width:0}
+.user-avatar{width:49px;height:49px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#dbeafe,#e0f2fe);font-size:24px;border:1px solid #bfdbfe;flex-shrink:0}
+.user-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#64748b;margin-bottom:3px}
+.user-name{font-size:clamp(15px,2.4vw,19px);font-weight:800;color:#102a56;line-height:1.25}
+.user-schoolline{font-size:10px;color:#7b8ba5;margin-top:4px}
+.userbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.role-label{font-size:9px;letter-spacing:1.2px;font-weight:800;color:#71809a}
+#roleBadge{font-size:11px;padding:8px 13px;background:linear-gradient(110deg,#2563eb,#0ea5e9)!important}
+.portal-label{font-size:10px;font-weight:700;color:#2563eb;background:#eff6ff;border:1px solid #dbeafe;border-radius:99px;padding:7px 10px}
+</style></head><body>
+<header class="hero">
+  <div class="container d-flex justify-content-between align-items-center gap-3">
+    <div class="brand">
+      <img class="logo" src="./assets/logo-smpn2.png" alt="Logo SMP Negeri 2 Purwosari">
+      <div>
+        <h1 class="school">SIPENA | SMP Negeri 2 Purwosari</h1>
+        <div class="sub">Sistem Informasi Perangkat Pembelajaran • Kabupaten Gunungkidul</div>
+      </div>
+    </div>
+    <button id="btnLogout" class="logout hidden" onclick="doLogout()">Keluar</button>
+  </div>
+</header>
+
+<main class="container main">
+  <div id="userBar" class="userbar hidden">
+    <div class="userbar-left">
+      <div class="user-avatar">👤</div>
+      <div>
+        <div class="user-eyebrow">AKUN AKTIF</div>
+        <div id="userNameLine" class="user-name">-</div>
+        <div class="user-schoolline">SMP Negeri 2 Purwosari</div>
+      </div>
+    </div>
+    <div class="userbar-right">
+      <span class="role-label">PERAN</span>
+      <span id="roleBadge" class="badge rounded-pill">-</span>
+      <span class="portal-label">Portal Guru & Kurikulum</span>
+    </div>
+  </div>
+
+  <section id="loginView" class="panel mt-4" style="max-width:480px;margin-left:auto;margin-right:auto">
+    <div class="ptitle">Masuk SIPENA</div>
+    <div class="desc">Pilih mata pelajaran dan nama guru untuk masuk.</div>
+    <div id="loginAlert" class="alert alert-danger py-2 px-3 small hidden"></div>
+    <form onsubmit="doLogin(event)">
+      <div class="mb-3">
+        <label class="form-label">Mata Pelajaran</label>
+        <select id="loginMapel" class="form-select" onchange="filterGuruDropdown()" required>
+          <option value="">Memuat mata pelajaran...</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nama Guru</label>
+        <select id="loginGuru" class="form-select" required>
+          <option value="">Pilih nama guru...</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password (jika akun menggunakan password)</label>
+        <input id="loginPass" type="password" class="form-control" placeholder="Kosongkan jika tanpa password">
+      </div>
+      <button id="btnLogin" class="btn btn-primary w-100" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="stats mt-4">
+      <div class="stat"><div class="ico" style="background:#eff6ff;color:#2563eb">📄</div><div><small>Total Dokumen</small><strong id="stTotal">0</strong></div></div>
+      <div class="stat"><div class="ico" style="background:#fef9c3;color:#a16207">⏳</div><div><small>Proses Review</small><strong id="stProses">0</strong></div></div>
+      <div class="stat"><div class="ico" style="background:#dcfce7;color:#15803d">✅</div><div><small>Disetujui</small><strong id="stSetuju">0</strong></div></div>
+      <div class="stat"><div class="ico" style="background:#fee2e2;color:#b91c1c">✏️</div><div><small>Butuh Revisi</small><strong id="stRevisi">0</strong></div></div>
+    </div>
+
+    <div class="head">
+      <div><h2>Dashboard Perangkat Pembelajaran</h2><p>Kelola pengumpulan dan review dokumen perangkat ajar.</p></div>
+      <ul class="nav nav-pills" id="mainTabs">
+        <li class="nav-item" id="tabInputLi"><button class="nav-link active" data-tab="input" onclick="switchTab('input')">Input Perangkat</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="data" onclick="switchTab('data')">Data Perangkat</button></li>
+        <li class="nav-item hidden" id="tabAkunLi"><button class="nav-link" data-tab="akun" onclick="switchTab('akun')">Kelola Akun</button></li>
+      </ul>
+    </div>
+
+    <div id="toastMsg" class="alert alert-info py-2 px-3 small hidden"></div>
+
+    <div id="tab-input" class="panel">
+      <div class="ptitle">Form Input Perangkat Pembelajaran</div>
+      <div class="desc" id="inputDesc">Lengkapi tautan Google Drive/Docs perangkat pembelajaran Anda.</div>
+      <form onsubmit="submitData(event)">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nama Guru</label><input id="fNamaGuru" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Mata Pelajaran</label><input id="fMapel" class="form-control"></div>
+          <div class="col-md-4"><label class="form-label">Kelas</label>
+            <select id="fKelas" class="form-select" required>
+              <option value="">Pilih Kelas</option>
+              <option>7A</option><option>7B</option><option>8A</option><option>8B</option><option>9A</option><option>9B</option>
+            </select>
+          </div>
+          <div class="col-md-4"><label class="form-label">Jenis Perangkat</label>
+            <select id="fJenis" class="form-select" required>
+              <option value="">Pilih Jenis</option>
+              <option>Modul Ajar / RPP</option><option>ATP / CP</option><option>LKPD</option><option>KKTP / Kisi-Kisi</option><option>Bank Soal</option>
+            </select>
+          </div>
+          <div class="col-md-4"><label class="form-label">Link Google Drive</label><input id="fLink" type="url" class="form-control" placeholder="https://drive.google.com/..." required></div>
+        </div>
+        <div class="mt-4"><button class="btn btn-primary" type="submit">Simpan Perangkat</button></div>
+      </form>
+    </div>
+
+    <div id="tab-data" class="panel hidden">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div><div class="ptitle">Daftar Perangkat Pembelajaran</div><div class="desc mb-0">Pantau status review dokumen.</div></div>
+        <div class="d-flex gap-2" id="filterBar">
+          <input id="qGuru" class="form-control form-control-sm" placeholder="Cari nama guru..." oninput="loadData()">
+          <button class="btn btn-sm btn-outline-primary" onclick="loadData()">Refresh</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>No</th><th>Nama Guru</th><th>Mapel</th><th>Kelas</th><th>Jenis</th><th>Link</th><th>Status</th><th>Catatan</th><th id="thAksi" class="hidden">Review</th></tr></thead>
+          <tbody id="tbodyData"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-akun" class="panel hidden">
+      <div class="ptitle">Kelola Akun Pengguna</div>
+      <div class="desc">Tambah akun Guru/Admin/Kepala Sekolah (langsung muncul di dropdown login).</div>
+      <form class="row g-2 mb-4" onsubmit="createAccount(event)">
+        <div class="col-md-2"><input id="aUser" class="form-control" placeholder="username" required></div>
+        <div class="col-md-3"><input id="aNama" class="form-control" placeholder="Nama Guru / Lengkap" required></div>
+        <div class="col-md-2"><select id="aRole" class="form-select"><option value="Guru">Guru</option><option value="Kepala Sekolah">Kepala Sekolah</option><option value="Admin">Admin</option></select></div>
+        <div class="col-md-3"><input id="aMapel" class="form-control" placeholder="Mapel (mis. Matematika)" required></div>
+        <div class="col-md-2"><input id="aPass" type="password" class="form-control" placeholder="Password (opsional)"></div>
+        <div class="col-12 mt-2"><button class="btn btn-primary btn-sm" type="submit">Tambah Akun</button></div>
+      </form>
+      <div class="table-responsive">
+        <table class="table"><thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Mapel</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbodyAkun"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>SIPENA • SMP Negeri 2 Purwosari</footer>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbw4eKo0GgAWT-U-hygyTQchKYGb7XDRCH2tiAMD79AYzHnRBF0P10ar2yETAENuIz9T5A/exec';
+let TOKEN = '', USER = null, LOGIN_USERS = [];
+
+function gasCall(params) {
+  return new Promise((resolve, reject) => {
+    const cb = 'sipena_cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const script = document.createElement('script');
+    const url = new URL(API_URL);
+    Object.entries(params || {}).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) url.searchParams.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v));
+    });
+    url.searchParams.set('callback', cb);
+    const timer = setTimeout(() => { cleanup(); reject(new Error('Koneksi ke server timeout.')); }, 15000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); }
+    window[cb] = (res) => { cleanup(); if (!res || !res.ok) reject(new Error((res && res.error) || 'Permintaan gagal.')); else resolve(res.data); };
+    script.onerror = () => { cleanup(); reject(new Error('Gagal memuat API Apps Script.')); };
+    script.src = url.toString();
+    document.body.appendChild(script);
+  });
+}
+
+async function initLoginOptions() {
+  try {
+    const opt = await gasCall({ action: 'getLoginOptions' });
+    LOGIN_USERS = opt.users || [];
+    const selMapel = document.getElementById('loginMapel');
+    const mapels = opt.mapelList || [];
+    selMapel.innerHTML = '<option value="">Pilih mata pelajaran...</option>' + mapels.map(m => `<option value="${m}">${m}</option>`).join('');
+    filterGuruDropdown();
+  } catch (e) {
+    const alertEl = document.getElementById('loginAlert');
+    alertEl.textContent = e.message;
+    alertEl.classList.remove('hidden');
+  }
+}
+
+function filterGuruDropdown() {
+  const mapel = document.getElementById('loginMapel').value;
+  const selGuru = document.getElementById('loginGuru');
+  const list = mapel ? LOGIN_USERS.filter(u => u.mapel === mapel) : LOGIN_USERS;
+  selGuru.innerHTML = '<option value="">Pilih nama guru...</option>' + list.map(u => `<option value="${u.username}">${u.nama} (${u.role})</option>`).join('');
+}
+
+function showToast(msg, type = 'info') {
+  const el = document.getElementById('toastMsg');
+  el.className = 'alert alert-' + type + ' py-2 px-3 small';
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+async function doLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('loginGuru').value;
+  const password = document.getElementById('loginPass').value;
+  const alertEl = document.getElementById('loginAlert');
+  const btn = document.getElementById('btnLogin');
+  alertEl.classList.add('hidden');
+  btn.disabled = true;
+  try {
+    const res = await gasCall({ action: 'login', username, password });
+    TOKEN = res.token; USER = res.user;
+    enterApp();
+  } catch (err) {
+    alertEl.textContent = err.message || 'Gagal login.';
+    alertEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function doLogout() {
+  const t = TOKEN; TOKEN = ''; USER = null;
+  if (t) gasCall({ action: 'logout', token: t }).catch(() => {});
+  document.getElementById('appView').classList.add('hidden');
+  document.getElementById('userBar').classList.add('hidden');
+  document.getElementById('btnLogout').classList.add('hidden');
+  document.getElementById('loginView').classList.remove('hidden');
+  document.getElementById('loginPass').value = '';
+  initLoginOptions();
+}
+
+function enterApp() {
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  document.getElementById('userBar').classList.remove('hidden');
+  document.getElementById('btnLogout').classList.remove('hidden');
+
+  const isGuru = USER.role === 'Guru';
+  const isAdmin = USER.role === 'Admin';
+  const canReview = USER.role === 'Admin' || USER.role === 'Kepala Sekolah';
+
+  document.getElementById('userNameLine').textContent = USER.name + (USER.mapel ? ' • ' + USER.mapel : '');
+  document.getElementById('roleBadge').textContent = USER.role;
+  document.getElementById('tabInputLi').classList.toggle('hidden', USER.role === 'Kepala Sekolah');
+  document.getElementById('tabAkunLi').classList.toggle('hidden', !isAdmin);
+  document.getElementById('thAksi').classList.toggle('hidden', !canReview);
+  document.getElementById('filterBar').classList.toggle('hidden', isGuru);
+
+  const namaEl = document.getElementById('fNamaGuru');
+  const mapelEl = document.getElementById('fMapel');
+  namaEl.value = isGuru ? USER.name : '';
+  namaEl.readOnly = isGuru;
+  mapelEl.value = isGuru ? USER.mapel : '';
+  mapelEl.readOnly = isGuru;
+
+  switchTab(USER.role === 'Kepala Sekolah' ? 'data' : 'input');
+  loadStats(); loadData();
+  if (isAdmin) loadAccounts();
+}
+
+function switchTab(tab) {
+  ['input','data','akun'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+    const btn = document.querySelector('#mainTabs [data-tab="' + t + '"]');
+    if (btn) btn.classList.toggle('active', t === tab);
+  });
+  if (tab === 'data') loadData();
+  if (tab === 'akun') loadAccounts();
+}
+
+async function loadStats() {
+  const s = await gasCall({ action: 'ringkasan', token: TOKEN });
+  document.getElementById('stTotal').textContent = s.totalDokumen;
+  document.getElementById('stProses').textContent = s.proses;
+  document.getElementById('stSetuju').textContent = s.disetujui;
+  document.getElementById('stRevisi').textContent = s.revisi;
+}
+
+async function submitData(e) {
+  e.preventDefault();
+  const form = {
+    namaGuru: document.getElementById('fNamaGuru').value.trim(),
+    mapel: document.getElementById('fMapel').value.trim(),
+    kelas: document.getElementById('fKelas').value,
+    jenisPerangkat: document.getElementById('fJenis').value,
+    linkDrive: document.getElementById('fLink').value.trim()
+  };
+  try {
+    const msg = await gasCall({ action: 'tambahData', token: TOKEN, form });
+    showToast(msg, 'success');
+    document.getElementById('fKelas').value = ''; document.getElementById('fJenis').value = ''; document.getElementById('fLink').value = '';
+    loadStats(); loadData();
+  } catch (err) { showToast(err.message, 'danger'); }
+}
+
+function statusBadge(st) {
+  const s = String(st || '');
+  if (s.includes('Setuju')) return '<span class="status approved">' + s + '</span>';
+  if (s.includes('Revisi')) return '<span class="status revision">' + s + '</span>';
+  return '<span class="status review">' + s + '</span>';
+}
+
+async function loadData() {
+  const canReview = USER && (USER.role === 'Admin' || USER.role === 'Kepala Sekolah');
+  const q = USER && USER.role === 'Guru' ? '' : document.getElementById('qGuru').value;
+  const rows = await gasCall({ action: 'data', token: TOKEN, q });
+  const tb = document.getElementById('tbodyData');
+  if (!rows || !rows.length) {
+    tb.innerHTML = '<tr><td colspan="' + (canReview ? 9 : 8) + '" class="text-center text-muted">Belum ada data.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map((r, idx) => `
+    <tr>
+      <td>${idx + 1}</td><td>${r.namaGuru}</td><td>${r.mapel}</td><td>${r.kelas}</td><td>${r.jenis}</td>
+      <td><a href="${r.link}" target="_blank" rel="noopener">Buka</a></td>
+      <td>${statusBadge(r.status)}</td><td>${r.catatan}</td>
+      ${canReview ? `<td><div class="d-flex gap-1">
+        <select id="st_${r.rowNumber}" class="form-select form-select-sm" style="width:130px">
+          <option ${r.status.includes('Proses')?'selected':''}>🟡 Proses Review</option>
+          <option ${r.status.includes('Setuju')?'selected':''}>🟢 Disetujui</option>
+          <option ${r.status.includes('Revisi')?'selected':''}>🔴 Butuh Revisi</option>
+        </select>
+        <input id="cat_${r.rowNumber}" class="form-control form-control-sm" value="${r.catatan==='-'?'':r.catatan}" placeholder="Catatan" style="width:130px">
+        <button class="btn btn-sm btn-outline-primary" onclick="saveReview(${r.rowNumber})">OK</button>
+      </div></td>` : ''}
+    </tr>`).join('');
+}
+
+async function saveReview(rowNumber) {
+  const status = document.getElementById('st_' + rowNumber).value;
+  const catatan = document.getElementById('cat_' + rowNumber).value;
+  try {
+    const msg = await gasCall({ action: 'updateReview', token: TOKEN, rowNumber, status, catatan });
+    showToast(msg, 'success'); loadStats(); loadData();
+  } catch (err) { showToast(err.message, 'danger'); }
+}
+
+async function loadAccounts() {
+  const rows = await gasCall({ action: 'akun', token: TOKEN });
+  document.getElementById('tbodyAkun').innerHTML = (rows || []).map(r => `
+    <tr>
+      <td>${r.username}</td><td>${r.nama}</td><td>${r.role}</td><td>${r.mapel}</td><td>${r.aktif?'Aktif':'Nonaktif'}</td>
+      <td class="d-flex gap-1">
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleAktif(${r.rowNumber},${!r.aktif})">${r.aktif?'Nonaktifkan':'Aktifkan'}</button>
+        <button class="btn btn-sm btn-outline-primary" onclick="resetPass(${r.rowNumber})">Reset Pass</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function createAccount(e) {
+  e.preventDefault();
+  const form = {
+    username: document.getElementById('aUser').value.trim(),
+    nama: document.getElementById('aNama').value.trim(),
+    role: document.getElementById('aRole').value,
+    mapel: document.getElementById('aMapel').value.trim(),
+    password: document.getElementById('aPass').value
+  };
+  try {
+    const msg = await gasCall({ action: 'buatAkun', token: TOKEN, form });
+    showToast(msg, 'success'); e.target.reset(); loadAccounts(); initLoginOptions();
+  } catch (err) { showToast(err.message, 'danger'); }
+}
+
+async function toggleAktif(rowNumber, aktif) {
+  try { const msg = await gasCall({ action: 'ubahAktifAkun', token: TOKEN, rowNumber, aktif }); showToast(msg, 'success'); loadAccounts(); initLoginOptions(); }
+  catch (err) { showToast(err.message, 'danger'); }
+}
+
+async function resetPass(rowNumber) {
+  const pw = prompt('Masukkan password baru (kosongkan untuk tanpa password):');
+  if (pw === null) return;
+  try { const msg = await gasCall({ action: 'resetPasswordAkun', token: TOKEN, rowNumber, newPassword: pw }); showToast(msg, 'success'); }
+  catch (err) { showToast(err.message, 'danger'); }
+}
+
+initLoginOptions();
+</script></body></html>
