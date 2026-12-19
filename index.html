@@ -7,7 +7,18 @@
 *{box-sizing:border-box}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink)}
 .hero{background:linear-gradient(120deg,#102a56,#1d4ed8 70%,#0ea5e9);color:#fff;padding:25px 0 42px}
-.brand{display:flex;align-items:center;gap:16px}
+<div class="brand">
+  <img
+    class="logo"
+    src="./assets/logo-smpn2.png?v=1"
+    alt="Logo SMP Negeri 2 Purwosari"
+    onerror="this.onerror=null; this.src='https://USERNAME.github.io/NAMA-REPO/assets/logo-smpn2.png';"
+  >
+  <div>
+    <h1 class="school">SIPENA | SMP Negeri 2 Purwosari</h1>
+    <div class="sub">Sistem Informasi Perangkat Pembelajaran • Kabupaten Gunungkidul</div>
+  </div>
+</div>
 .logo{width:76px;height:76px;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;filter:drop-shadow(0 8px 16px rgba(7,26,67,.45))}
 .school{font-weight:800;font-size:clamp(18px,3vw,26px);margin:0}
 .sub{color:#dbeafe;font-size:12px;margin-top:5px}
