@@ -8,13 +8,20 @@
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink)}
 .hero{background:linear-gradient(120deg,#102a56,#1d4ed8 70%,#0ea5e9);color:#fff;padding:25px 0 42px}
 <div class="brand">
-  <img
-    class="logo"
-    src="./assets/logo-smpn2purwosari.png?v=2"
-    alt=""
-    aria-label="Logo SMP Negeri 2 Purwosari"
-    onerror="this.style.display='none';"
-  >
+  <svg class="logo" viewBox="0 0 120 120" width="76" height="76" role="img" aria-label="Logo SMP Negeri 2 Purwosari">
+    <!-- Perisai / Emblem tanpa bingkai kotak -->
+    <path d="M60 8 L102 24 L94 74 C89 96 74 108 60 114 C46 108 31 96 26 74 L18 24 Z"
+          fill="#1d4ed8" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Buku terbuka -->
+    <path d="M35 46 Q47 42 60 48 Q73 42 85 46 L85 78 Q73 74 60 80 Q47 74 35 78 Z"
+          fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="60" y1="48" x2="60" y2="80" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Bintang di atas -->
+    <polygon points="60,18 63.8,26 72.5,27 66,33 67.8,41.5 60,37 52.2,41.5 54,33 47.5,27 56.2,26"
+             fill="#facc15"/>
+    <!-- Pita bawah -->
+    <path d="M34 89 Q60 99 86 89 L82 100 Q60 109 38 100 Z" fill="#facc15"/>
+  </svg>
   <div>
     <h1 class="school">SIPENA | SMP Negeri 2 Purwosari</h1>
     <div class="sub">Sistem Informasi Perangkat Pembelajaran • Kabupaten Gunungkidul</div>
