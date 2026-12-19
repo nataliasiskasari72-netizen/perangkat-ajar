@@ -9,18 +9,28 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .hero{background:linear-gradient(120deg,#102a56,#1d4ed8 70%,#0ea5e9);color:#fff;padding:25px 0 42px}
 <div class="brand">
   <img
-  class="logo"
-  src="./assets/logo-smpn2purwosari.png?v=1"
-  alt="Logo SMP Negeri 2 Purwosari"
-  onerror="this.onerror=null; this.src='./logo-smpn2purwosari.png';"
->
+    class="logo"
+    src="./assets/logo-smpn2purwosari.png?v=2"
+    alt=""
+    aria-label="Logo SMP Negeri 2 Purwosari"
+    onerror="this.style.display='none';"
+  >
   <div>
     <h1 class="school">SIPENA | SMP Negeri 2 Purwosari</h1>
     <div class="sub">Sistem Informasi Perangkat Pembelajaran • Kabupaten Gunungkidul</div>
   </div>
 </div>
-.logo{width:76px;height:76px;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;filter:drop-shadow(0 8px 16px rgba(7,26,67,.45))}
-.school{font-weight:800;font-size:clamp(18px,3vw,26px);margin:0}
+.logo {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  filter: drop-shadow(0 8px 16px rgba(7, 26, 67, 0.45));
+}.school{font-weight:800;font-size:clamp(18px,3vw,26px);margin:0}
 .sub{color:#dbeafe;font-size:12px;margin-top:5px}
 .main{margin-top:-23px;position:relative;padding-bottom:35px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
